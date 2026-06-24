@@ -1,0 +1,10 @@
+services:
+  wg-notify:
+    build: .
+    container_name: wg-notify
+    restart: unless-stopped
+    network_mode: "container:wireguard-vpn"
+    cap_add:
+      - NET_ADMIN
+    env_file:
+      - .env
